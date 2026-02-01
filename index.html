@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorena | Marketing & Tech</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --bg: #050505;
+            --accent: #5865da;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(109, 76, 122, 0.4);
+            --gradient: linear-gradient(135deg, #188fd4 0%, #6f3e9c 100%);
+            --text-dim: #a0a0a0;
+            --whatsapp-green: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            padding: 0 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 40px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex-grow: 1;
+            background: var(--border);
+        }
+
+        /* 1. HERO */
+        .hero {
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-dim);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        /* 2. SOBRE */
+        .about-section {
+            padding: 100px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .about-content h4 {
+            color: var(--accent);
+            letter-spacing: 3px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .about-content h2 {
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            margin-bottom: 25px;
+        }
+
+        .about-content p {
+            color: var(--text-dim);
+            line-height: 1.8;
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .skill-tag {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        /* 3. PROJETOS */
+        .swiper-container {
+            position: relative;
+            padding-bottom: 60px;
+            margin-bottom: 40px;
+        }
+
+        .case-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+            height: 100%;
+            transition: 0.4s;
+            cursor: pointer;
+        }
+
+        .case-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-10px);
+        }
+
+        .img-wrapper {
+            aspect-ratio: 16/10;
+            overflow: hidden;
+        }
+
+        .img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .case-body {
+            padding: 25px;
+            text-align: left;
+        }
+
+        .tag {
+            font-size: 0.7rem;
+            color: var(--accent);
+            font-weight: 800;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* 4. DEPOIMENTOS ESTILO WHATSAPP */
+        .testimonial-card {
+            background: #0d1418;
+            border-radius: 15px;
+            padding: 20px;
+            position: relative;
+            height: auto;
+            max-width: 350px;
+            margin: 10px auto;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .testimonial-card::before {
+            content: "";
+            position: absolute;
+            top: 15px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 15px solid #0d1418;
+        }
+
+        .testimonial-text {
+            color: #e9edef;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            margin-bottom: 10px;
+            text-align: left;
+        }
+
+        .whatsapp-meta {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.75rem;
+            color: #8696a0;
+        }
+
+        .ticks {
+            color: #53bdeb;
+            font-weight: bold;
+        }
+
+        .client-info-whatsapp {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding-bottom: 10px;
+        }
+
+        .client-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+        }
+
+        .client-name-chat h4 {
+            font-size: 0.9rem;
+            color: var(--accent);
+        }
+
+        .client-name-chat span {
+            font-size: 0.7rem;
+            color: #8696a0;
+        }
+
+        .swiper-button-next,
+        .swiper-button-prev {
+            color: var(--accent) !important;
+            transform: scale(0.6);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            color: #444;
+            font-size: 0.8rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="hero container">
+        <h1>Onde o código encontra a <span>performance.</span></h1>
+        <p>Graduada em TI & Pós-graduanda em Marketing Inteligente.</p>
+        <a href="https://wa.me/message/PBNDQMCHRAN6A1" class="cta-btn"
+            style="text-decoration:none; color:#fff; font-weight:800; background:var(--gradient); padding: 18px 40px; border-radius:100px;">SOLICITAR
+            CONSULTORIA</a>
+    </section>
+
+    <section class="about-section container">
+        <div class="about-content">
+            <h4>QUEM É LORENA</h4>
+            <h2>A união técnica entre <span>TI e Marketing.</span></h2>
+            <p>
+                Atuo no digital unindo <strong>programação, dados e estratégia de marketing</strong>, com foco em
+                <strong>performance real e conversão</strong>. Tenho formação em <strong>TI</strong> e
+                <strong>pós-graduação em Marketing Inteligente</strong>, o que me permite enxergar projetos além da
+                estética — com <strong>base técnica, métricas e resultados</strong>.
+            </p>
+
+            <div class="skills-grid">
+                <span class="skill-tag">Desenvolvimento Web</span>
+                <span class="skill-tag">Google Ads Search</span>
+                <span class="skill-tag">Meta Ads</span>
+                <span class="skill-tag">Data Analytics</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <h2 class="section-title">Resultados e Projetos</h2>
+        <div class="swiper-container">
+            <div class="swiper swiper-projects">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="case-card">
+                            <div class="img-wrapper"><img src="ads.png"></div>
+                            <div class="case-body">
+                                <span class="tag">Performance</span>
+                                <h3>Tráfego Pago</h3>
+                                <p>Otimização de ROAS e escala.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="case-card" onclick="window.open('https://juridicodrcadvogados.com.br/', '_blank')">
+                            <div class="img-wrapper"><img src="advocacia.JPG"></div>
+                            <div class="case-body">
+                                <span class="tag">Google Ads</span>
+                                <h3>D.R.C Advogados</h3>
+                                <p>Captação jurídica estratégica.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="case-card">
+                            <div class="img-wrapper"><img src="home.jpg"></div>
+                            <div class="case-body">
+                                <span class="tag">Meta Ads</span>
+                                <h3>Alta Performance</h3>
+                                <p>Páginas de carregamento instantâneo.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="case-card">
+                            <div class="img-wrapper"><img src="nutri.JPG"></div>
+                            <div class="case-body">
+                                <span class="tag">Landing Page</span>
+                                <h3>Saúde & Nutrição</h3>
+                                <p>Conversão de pacientes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="case-card">
+                            <div class="img-wrapper"><img src="vet.JPG"></div>
+                            <div class="case-body">
+                                <span class="tag">Analytics</span>
+                                <h3>Clínica Veterinária</h3>
+                                <p>Mensuração de resultados locais.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" style="margin-top: 40px;">
+        <h2 class="section-title">Feedbacks Recentes</h2>
+        <div class="swiper-container">
+            <div class="swiper swiper-testimonials">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="client-info-whatsapp">
+                                <div class="client-avatar">AL</div>
+                                <div class="client-name-chat">
+                                    <h4>Aline Nutri</h4><span>online</span>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">Oi Lorena! Passando pra avisar que a agenda encheu essa semana
+                                por causa do Google Ads. Você é muito técnica, entende mesmo do que faz!</p>
+                            <div class="whatsapp-meta"><span>10:05</span><span class="ticks">✓✓</span></div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="client-info-whatsapp">
+                                <div class="client-avatar">PD</div>
+                                <div class="client-name-chat">
+                                    <h4>Pedro D.</h4><span>visto por último hoje</span>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">Excelente trabalho com o Analytics. Agora conseguimos medir
+                                exatamente de onde vêm nossos clientes da clínica. Valeu!</p>
+                            <div class="whatsapp-meta"><span>15:42</span><span class="ticks">✓✓</span></div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="client-info-whatsapp">
+                                <div class="client-avatar">MC</div>
+                                <div class="client-name-chat">
+                                    <h4>Mariana Costa</h4><span>online</span>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">Menina, a landing page está voando! A conversão aqui no Meta Ads
+                                simplesmente dobrou. Muito feliz com o resultado.</p>
+                            <div class="whatsapp-meta"><span>09:20</span><span class="ticks">✓✓</span></div>
+                        </div>
+                    </div>
+                    <div class="swiper-slide">
+                        <div class="testimonial-card">
+                            <div class="client-info-whatsapp">
+                                <div class="client-avatar">RL</div>
+                                <div class="client-name-chat">
+                                    <h4>Ricardo Importados</h4><span>online</span>
+                                </div>
+                            </div>
+                            <p class="testimonial-text">Lorena, vendi bastante aparelhos essa semana através do
+                                marketing que você fez. Muito sucesso, você é fera.</p>
+                            <div class="whatsapp-meta"><span>18:30</span><span class="ticks">✓✓</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="swiper-pagination"></div>
+                <div class="swiper-button-next"></div>
+                <div class="swiper-button-prev"></div>
+            </div>
+        </div>
+    </div>
+
+    <section class="container" style="text-align: center; padding: 80px 0;">
+        <h2 class="section-title" style="justify-content: center;">Vamos escalar o seu negócio?</h2>
+        <a href="https://wa.me/message/PBNDQMCHRAN6A1" class="cta-btn" style="text-decoration:none; color:#fff; font-weight:800; background:var(--gradient); padding: 18px 40px; border-radius:100px;">Solicitar Orçamento Personalizado</a>
+    </section>
+
+    <footer>
+        <p>TECNOLOGIA • MARKETING INTELIGENTE • 2026</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        new Swiper(".swiper-projects", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+
+        new Swiper(".swiper-testimonials", {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            loop: true,
+            pagination: { el: ".swiper-pagination", clickable: true },
+            navigation: { nextEl: ".swiper-button-next", prevEl: ".swiper-button-prev" },
+            breakpoints: { 768: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+    </script>
+</body>
+</html>
